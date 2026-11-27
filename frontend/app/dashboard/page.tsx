@@ -388,7 +388,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Chart Display Area */}
-          <div className="h-72 w-full">
+          <div className="h-52 sm:h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               {activeTab === 'trends' ? (
                 <AreaChart data={data.historical_metro_trends} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
@@ -450,7 +450,7 @@ export default function DashboardPage() {
             locations={locations}
             selectedLocationId={selectedLocation?.id}
             onSelectLocation={(loc) => setSelectedLocation(loc)}
-            height="420px"
+            height="300px"
           />
         </div>
 

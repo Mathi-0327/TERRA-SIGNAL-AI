@@ -77,7 +77,7 @@ export default function RiskRadarPage() {
             locations={locations}
             selectedLocationId={selectedLoc?.id}
             onSelectLocation={(loc) => setSelectedLoc(loc)}
-            height="500px"
+            height="300px"
           />
         </div>
 

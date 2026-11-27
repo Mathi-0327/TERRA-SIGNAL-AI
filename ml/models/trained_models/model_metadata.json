@@ -2,7 +2,7 @@
   "model_name": "TerraSignal Predictive Valuation Engine",
   "primary_algorithm": "Gradient_Boosting_Regressor",
   "version": "v1.2.0-stable",
-  "training_date": "2026-08-27T23:27:35.734284",
+  "training_date": "2026-11-27T09:55:36.049543",
   "dataset_version": "Chennai_Metro_Q2_2026",
   "training_samples_count": 2800,
   "test_samples_count": 700,

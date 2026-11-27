@@ -31,22 +31,28 @@ export const TopNav: React.FC = () => {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-slate-200 sticky top-0 z-20 px-8 flex items-center justify-between shadow-sm">
-      {/* Left: Global Search Bar */}
-      <form onSubmit={handleSearch} className="relative w-96 hidden md:block">
+    <header className="h-14 md:h-16 bg-white border-b border-slate-200 sticky top-0 z-20 px-4 md:px-8 flex items-center justify-between shadow-sm">
+      {/* Left: Global Search Bar — hidden on mobile (hamburger takes left corner) */}
+      <form onSubmit={handleSearch} className="relative w-72 lg:w-96 hidden md:block">
         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search micro-markets (e.g. OMR, Anna Nagar, Adyar)..."
+          placeholder="Search micro-markets (e.g. OMR, Anna Nagar)..."
           className="w-full pl-10 pr-4 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all font-sans"
         />
       </form>
 
-      {/* Right: Live Market Telemetry & Quick Action CTAs */}
-      <div className="flex items-center gap-4">
-        {/* Market Telemetry Pill */}
+      {/* Mobile: Brand name centred */}
+      <div className="flex items-center gap-2 md:hidden ml-12">
+        <span className="text-sm font-bold text-slate-900 tracking-tight">TerraSignal</span>
+        <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-blue-50 text-blue-700">AI</span>
+      </div>
+
+      {/* Right: Actions */}
+      <div className="flex items-center gap-2 md:gap-4">
+        {/* Market Telemetry Pill — desktop only */}
         <div className="hidden lg:flex items-center gap-3 bg-slate-50 px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-financial text-slate-600">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -60,13 +66,13 @@ export const TopNav: React.FC = () => {
           </div>
         </div>
 
-        {/* Quick CTA to Property Analyzer */}
+        {/* New Valuation CTA */}
         <Link
           href="/property-analyzer"
-          className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-sm"
+          className="px-3 py-1.5 md:px-4 md:py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm"
         >
           <Building2 className="w-4 h-4" />
-          <span>New Valuation</span>
+          <span className="hidden sm:inline">New Valuation</span>
         </Link>
 
         {/* Alerts Link */}
@@ -79,11 +85,11 @@ export const TopNav: React.FC = () => {
           <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500" />
         </Link>
 
-        {/* Investor Profile with Interactive Dropdown */}
-        <div className="relative pl-3 border-l border-slate-200">
+        {/* Profile Dropdown */}
+        <div className="relative pl-2 md:pl-3 border-l border-slate-200">
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
-            className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-slate-50 transition-colors text-left"
+            className="flex items-center gap-2 p-1 rounded-lg hover:bg-slate-50 transition-colors text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-xs font-bold text-blue-700 font-financial">
               JD
@@ -97,9 +103,8 @@ export const TopNav: React.FC = () => {
             </div>
           </button>
 
-          {/* Profile Dropdown Menu */}
           {showProfileMenu && (
-            <div className="absolute right-0 top-12 w-56 bg-white border border-slate-200 rounded-xl p-2 shadow-lg z-50 space-y-1 text-xs animate-in fade-in duration-150">
+            <div className="absolute right-0 top-12 w-52 bg-white border border-slate-200 rounded-xl p-2 shadow-lg z-50 space-y-1 text-xs animate-in fade-in duration-150">
               <div className="p-2.5 border-b border-slate-100">
                 <p className="font-bold text-slate-900">Institutional Investor</p>
                 <p className="text-[11px] text-slate-500 font-financial">demo@terrasignal.ai</p>

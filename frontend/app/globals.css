@@ -108,3 +108,53 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* ===== Mobile Responsive Utilities ===== */
+
+/* Smooth momentum scrolling on iOS */
+html {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent text size adjustment on mobile */
+html, body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Hide scrollbar but keep functionality (sidebar) */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive table wrapper */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile-safe touch targets */
+@media (max-width: 768px) {
+  button, a[role="button"], input[type="submit"] {
+    min-height: 40px;
+  }
+
+  /* Avoid horizontal overflow on tiny screens */
+  .panel {
+    overflow: hidden;
+  }
+
+  /* Recharts — prevent overflow on small screens */
+  .recharts-responsive-container {
+    min-width: 0 !important;
+  }
+}
+
+/* Transition for sidebar drawer */
+aside {
+  will-change: transform;
+}

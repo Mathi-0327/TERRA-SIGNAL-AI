@@ -151,7 +151,7 @@ function ScenarioSimulatorContent() {
         {/* Two Columns: Sliders / Controls vs Output Matrices */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Controls Column (5 cols) */}
-          <div className="lg:col-span-5 panel p-6 space-y-5 h-fit sticky top-20 shadow-sm">
+          <div className="lg:col-span-5 panel p-6 space-y-5 h-fit lg:sticky lg:top-20 shadow-sm">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-blue-600" />
